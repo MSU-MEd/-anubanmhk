@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="th">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบวัดเจตคติต่อการเรียนคณิตศาสตร์</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+        body { font-family: 'Noto Sans Thai', sans-serif; }
+        .radio-group label { cursor: pointer; transition: all 0.2s; }
+        /* เมื่อกดเลือกข้อคะแนน จะเปลี่ยนเป็นสีน้ำเงินและขยายขึ้นเล็กน้อย */
+        .radio-group input:checked + span { background: #2563eb; color: #fff; transform: scale(1.1); border-color: #2563eb; }
+  </style>
+ </head>
+ <body class="min-h-screen bg-gray-50">
+  <main class="max-w-3xl mx-auto p-4 md:p-8">
+   
+   <div class="flex justify-center items-center gap-4 mb-6 flex-wrap">
+     <img src="https://scontent.fkkc4-1.fna.fbcdn.net/v/t39.30808-6/642768993_1941877609748834_2263063250765183521_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=109&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFgdVRxMzDQoMn_WZ3PKav5HKXoF5YiSVocpegXliJJWomRnl3-W1ZkXpnF-IHRvyL-fqoXXFSj7bIqslzyZ2kK&_nc_ohc=C73eG_Oe8JwQ7kNvwE2oKXF&_nc_oc=Adpeisr1XkCnOPvffOjbXhGnbYOttLwUNAHUDaP7V7RBjOTI8qqzGnsC-YjNmYF3Lc8oGNr1HG5SrJHw8MndxpxC&_nc_zt=23&_nc_ht=scontent.fkkc4-1.fna&_nc_gid=w1N2NQMVU-2s73RJVMrm8g&_nc_ss=7b2a8&oh=00_Af_z7AuCLHGcd2hw3lC3sziI_2YBE4zO5-tCmoK4xaGqww&oe=6A4385EB" alt="โลโก้ 1" class="w-20 h-20 md:w-24 md:h-24 rounded-full object-contain bg-white shadow-md p-2 border border-gray-100" loading="lazy"> 
+     <img src="https://scontent.fkkc4-1.fna.fbcdn.net/v/t39.30808-6/663053337_1971148600155068_3543915145222936824_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1449&ctp=s2048x1449&_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeH0Ylb-hwgqKTpvN3dV2BcaaZUZ0G2osN9plRnQbaiw339LeWYPMKzBDUJPM9YrxnTPMRu26kuL22h_IzA5vO7I&_nc_ohc=cFngQU_EUTYQ7kNvwEVmJP9&_nc_oc=AdoLhOqoMDKdxb2jJPrLIchwsBULXgabYTftBT_iGwEXvSG88RDmyqQFk523XFqCdGIvUKIKcVlOXjgYAb-kuVZS&_nc_zt=23&_nc_ht=scontent.fkkc4-1.fna&_nc_gid=C-03CP5NGe02jIlmMT_iQw&_nc_ss=7b2a8&oh=00_Af8B9fMZCvllZ2p8XUxMI_6A7Vk3Ce4iM1PEtEEyNaC0UA&oe=6A43A058" alt="โลโก้ 2" class="w-20 h-20 md:w-24 md:h-24 rounded-full object-contain bg-white shadow-md p-2 border border-gray-100" loading="lazy"> 
+     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzOJtAEQ4SjwJy8yXBRApeqINCfkyyM3Qzhw&s" alt="โลโก้ 3" class="w-20 h-20 md:w-24 md:h-24 rounded-full object-contain bg-white shadow-md p-2 border border-gray-100" loading="lazy">
+   </div>
+   
+   <h1 class="text-center font-bold text-2xl mb-6 text-blue-900">แบบวัดเจตคติต่อการเรียนคณิตศาสตร์</h1>
+   
+   <section class="bg-white rounded-xl shadow p-6 mb-6">
+    <h2 class="font-semibold mb-4 text-gray-800 border-b pb-2">ข้อมูลทั่วไปของนักเรียน</h2>
+    <div class="grid gap-4 md:grid-cols-2">
+     <div>
+      <label class="block mb-1 font-medium text-gray-700" for="school">ชื่อโรงเรียน</label> 
+      <input id="school" type="text" value="โรงเรียนอนุบาลมหาสารคาม" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-gray-800">
+     </div>
+     <div>
+      <label class="block mb-1 font-medium text-gray-700" for="grade">ระดับชั้น</label> 
+      <input id="grade" type="text" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-gray-800" placeholder="เช่น ป.6/1">
+     </div>
+     <div>
+      <label class="block mb-1 font-medium text-gray-700" for="fname">ชื่อจริง</label> 
+      <input id="fname" type="text" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-gray-800">
+     </div>
+     <div>
+      <label class="block mb-1 font-medium text-gray-700" for="lname">นามสกุล</label> 
+      <input id="lname" type="text" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-gray-800">
+     </div>
+    </div>
+   </section>
+
+   <section class="bg-blue-50 border-l-4 border-blue-500 rounded-r-xl p-5 mb-6">
+    <p class="leading-relaxed text-gray-700">
+     <strong>คำชี้แจง:</strong> ให้นักเรียนอ่านข้อความอย่างละเอียด แล้วเลือกสัญลักษณ์ตัวเลขที่ตรงกับระดับความรู้สึกหรือความคิดเห็นของนักเรียนมากที่สุดตามความเป็นจริง
+    </p>
+   </section>
+
+   <section class="bg-white rounded-xl shadow p-5 mb-6">
+    <h3 class="font-semibold mb-3 text-gray-800">เกณฑ์การประเมินค่า (ระดับคะแนน)</h3>
+    <div class="flex flex-wrap gap-2 text-xs md:text-sm text-gray-600">
+     <span class="bg-blue-100 px-3 py-1 rounded-full">5 = เห็นด้วยอย่างยิ่ง</span> 
+     <span class="bg-blue-50 px-3 py-1 rounded-full">4 = เห็นด้วย</span> 
+     <span class="bg-gray-100 px-3 py-1 rounded-full">3 = ไม่แน่ใจ / ปานกลาง</span> 
+     <span class="bg-orange-50 px-3 py-1 rounded-full">2 = ไม่เห็นด้วย</span> 
+     <span class="bg-red-50 px-3 py-1 rounded-full">1 = ไม่เห็นด้วยอย่างยิ่ง</span>
+    </div>
+   </section>
+
+   <section class="bg-white rounded-xl shadow p-6 mb-6">
+    <h2 class="font-bold text-lg mb-1 text-blue-700">ตอนที่ 1: คุณค่าและความสำคัญของวิชาคณิตศาสตร์</h2>
+    <p class="text-sm text-gray-500 mb-4">ประเมินมุมมองที่มีต่อประโยชน์ของวิชาคณิตศาสตร์ในชีวิตประจำวันและการศึกษาต่อ</p>
+    <div id="section1-questions" class="space-y-4"></div>
+   </section>
+
+   <section class="bg-white rounded-xl shadow p-6 mb-6">
+    <h2 class="font-bold text-lg mb-1 text-blue-700">ตอนที่ 2: ความสนใจและความรู้สึกต่อการเรียน</h2>
+    <p class="text-sm text-gray-500 mb-4">ประเมินความสุข ความสนุก หรือความวิตกกังวลในเวลาที่เรียน</p>
+    <div id="section2-questions" class="space-y-4"></div>
+   </section>
+
+   <section class="bg-white rounded-xl shadow p-6 mb-6">
+    <h2 class="font-bold text-lg mb-1 text-blue-700">ตอนที่ 3: พฤติกรรมและความมุ่งมั่นในการเรียน</h2>
+    <p class="text-sm text-gray-500 mb-4">ประเมินความตั้งใจ ความพยายามในการแก้โจทย์ปัญหาและการค้นคว้าเพิ่มเติม</p>
+    <div id="section3-questions" class="space-y-4"></div>
+   </section>
+
+   <div class="text-center mb-8">
+    <button id="submit-btn" class="bg-blue-600 text-white px-8 py-3 rounded-xl font-semibold text-lg shadow-lg hover:bg-blue-700 transition">
+     ส่งแบบสอบถาม
+    </button>
+    <div id="error-msg" class="text-red-600 mt-3 hidden font-medium"></div>
+    <div id="success-msg" class="mt-4 hidden bg-green-50 border border-green-300 rounded-xl p-4">
+     <p class="font-semibold text-green-700">บันทึกข้อมูลสำเร็จ! ขอบคุณสำหรับความร่วมมือครับ/ค่ะ</p>
+    </div>
+    <div id="loading-msg" class="mt-3 hidden text-blue-600 font-medium animate-pulse">
+     กำลังบันทึกข้อมูลลงระบบ โปรดรอสักครู่...
+    </div>
+   </div>
+  </main>
+
+  <script>
+        // *** ⚠️ นำ URL ของ Google Apps Script ที่ได้จากการเพิ่มใน Google Sheets มาวางตรงนี้ ⚠️ ***
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxDgsGJ9s2j_i0ckkiCBWGJRdFRpAOx-FBeBxuFwWfbnVafxkYZCxIJhtBNl7fROvY/exec';
+
+        // รายการข้อคำถามทั้งหมด 15 ข้อ
+        const questions = [
+            "1. คณิตศาสตร์เป็นวิชาที่มีประโยชน์และจำเป็นต่อการนำไปใช้ในชีวิตประจำวัน",
+            "2. เนื้อหาคณิตศาสตร์ที่เรียนสามารถนำไปประยุกต์ใช้ในการประกอบอาชีพในอนาคตได้",
+            "3. ความรู้ทางคณิตศาสตร์ช่วยฝึกให้เป็นคนคิดอย่างมีเหตุผลและเป็นระบบมากขึ้น",
+            "4. นักเรียนรู้สึกภาคภูมิใจเมื่อสามารถแก้โจทย์คณิตศาสตร์ที่ยากได้สำเร็จ",
+            "5. คณิตศาสตร์มีความสำคัญต่อการศึกษาต่อในระดับที่สูงขึ้น",
+            "6. นักเรียนรู้สึกสนุกและท้าทายทุกครั้งที่ได้เรียนคณิตศาสตร์",
+            "7. นักเรียนรู้สึกตื่นเต้นและอยากเรียนรู้เรื่องใหม่ๆ ในวิชาคณิตศาสตร์",
+            "8. นักเรียนรู้สึกเครียดหรือวิตกกังวลเมื่อต้องเข้าเรียนวิชาคณิตศาสตร์ (ข้อความทางลบ)",
+            "9. หากเลือกได้ นักเรียนอยากให้มีคาบเรียนวิชาคณิตศาสตร์น้อยลง (ข้อความทางลบ)",
+            "10. นักเรียนรู้สึกเบื่อหน่ายเวลาที่ต้องนั่งคิดคำนวณตัวเลขนานๆ (ข้อความทางลบ)",
+            "11. นักเรียนชอบทำโจทย์หรือการบ้านคณิตศาสตร์ด้วยตนเองจนเสร็จ",
+            "12. เมื่อพบโจทย์คณิตศาสตร์ที่ยาก นักเรียนจะพยายามคิดหาวิธีแก้ปัญหาด้วยตนเองก่อนขอความช่วยเหลือ",
+            "13. นักเรียนชอบศึกษาและทำความเข้าใจเนื้อหาคณิตศาสตร์ล่วงหน้าก่อนที่ครูจะสอน",
+            "14. นักเรียนตั้งใจฟังและมีส่วนร่วมในการตอบคำถามในห้องเรียนคณิตศาสตร์เสมอ",
+            "15. นักเรียนชอบค้นคว้าหาความรู้เพิ่มเติมเกี่ยวกับคณิตศาสตร์นอกเหนือจากที่เรียนในห้องเรียน"
+        ];
+
+        // ฟังก์ชันสร้างและแสดงผลปุ่มเลือกคะแนน 5 4 3 2 1 ทางหน้าเว็บ
+        function renderQuestions(containerId, items) {
+            const container = document.getElementById(containerId);
+            items.forEach((text, i) => {
+                let idx;
+                if(containerId === 'section1-questions') idx = i + 1;
+                else if(containerId === 'section2-questions') idx = i + 6;
+                else idx = i + 11;
+
+                const div = document.createElement('div');
+                div.className = 'border-b pb-4';
+                div.innerHTML = `
+                    <p class="mb-2 text-sm md:text-base text-gray-800 font-medium">${text}</p>
+                    <div class="radio-group flex gap-3 flex-wrap">
+                        ${[5,4,3,2,1].map(v => `
+                            <label class="flex flex-col items-center">
+                                <input type="radio" name="q${idx}" value="${v}" class="sr-only">
+                                <span class="w-10 h-10 flex items-center justify-center rounded-full border-2 border-gray-300 font-semibold text-sm text-gray-600 transition hover:border-blue-500 hover:text-blue-500 bg-white">${v}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // เรียกใช้งานฟังก์ชันเพื่อแยกคำถามลงแต่ละตอน
+        renderQuestions('section1-questions', questions.slice(0, 5));
+        renderQuestions('section2-questions', questions.slice(5, 10));
+        renderQuestions('section3-questions', questions.slice(10, 15));
+
+        // ระบบเมื่อกดปุ่ม "ส่งแบบสอบถาม"
+        document.getElementById('submit-btn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            const errorEl = document.getElementById('error-msg');
+            const successEl = document.getElementById('success-msg');
+            const loadingEl = document.getElementById('loading-msg');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            errorEl.classList.add('hidden');
+            successEl.classList.add('hidden');
+
+            // ดึงค่าข้อมูลส่วนตัว
+            const school = document.getElementById('school').value.trim();
+            const fname = document.getElementById('fname').value.trim();
+            const lname = document.getElementById('lname').value.trim();
+            const grade = document.getElementById('grade').value.trim();
+
+            // ตรวจสอบข้อมูลส่วนตัวว่ากรอกครบถ้วนไหม
+            if (!school || !fname || !lname || !grade) {
+                errorEl.textContent = 'กรุณากรอกข้อมูลส่วนตัวให้ครบถ้วน';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            // รวบรวมคะแนนและตรวจสอบว่าตอบครบทุกข้อหรือไม่
+            const answers = {};
+            for (let i = 1; i <= 15; i++) {
+                const sel = document.querySelector(`input[name="q${i}"]:checked`);
+                if (!sel) {
+                    errorEl.textContent = `กรุณาตอบข้อความประเมินข้อที่ ${i} ให้เรียบร้อย`;
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+                answers[`q${i}`] = parseInt(sel.value);
+            }
+
+            // แสดงสถานะกำลังบันทึกข้อมูล
+            loadingEl.classList.remove('hidden');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50');
+
+            // เตรียมชุดข้อมูลเพื่อส่งออก
+            const payload = {
+                timestamp: new Date().toLocaleString('th-TH'),
+                school: school,
+                grade: grade,
+                firstname: fname,
+                lastname: lname,
+                ...answers
+            };
+
+            try {
+                // ส่งข้อมูลไปยัง Google Apps Script ด้วยรูปแบบ URL-encoded (ป้องกันปัญหา CORS ข้ามเว็บ)
+                const searchParams = new URLSearchParams(payload);
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: searchParams.toString()
+                });
+
+                // แสดงสถานะเมื่อส่งข้อมูลเรียบร้อยแล้ว
+                loadingEl.classList.add('hidden');
+                successEl.classList.remove('hidden');
+                
+                // ล้างค่าฟอร์ม (ยกเว้นโรงเรียน) เพื่อให้คนต่อไปสามารถประเมินต่อได้เลย
+                document.getElementById('fname').value = '';
+                document.getElementById('lname').value = '';
+                document.getElementById('grade').value = '';
+                document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch (error) {
+                loadingEl.classList.add('hidden');
+                errorEl.textContent = 'เกิดข้อผิดพลาดในการเชื่อมต่อระบบระบบเครือข่าย กรุณาลองใหม่อีกครั้ง';
+                errorEl.classList.remove('hidden');
+            } finally {
+                // คืนสถานะปุ่มส่งข้อมูล
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50');
+            }
+        });
+  </script>
+ </body>
+</html>
