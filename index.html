@@ -3,377 +3,234 @@
  <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ระบบลงทะเบียนจัดกลุ่มสวัสดิการหลีด</title>
+  <title>แบบวัดเจตคติต่อการเรียนคณิตศาสตร์</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
-  <!-- คลังระบบล็อกอิน Google -->
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
-        body { font-family: 'Sarabun', sans-serif; }
-        .toast { animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s; }
-        @keyframes slideIn { from { transform: translateY(-20px); opacity: 0; } }
-        @keyframes fadeOut { to { opacity: 0; } }
-        .fade-in { animation: fadeIn 0.4s ease forwards; opacity: 0; }
-        @keyframes fadeIn { to { opacity: 1; } }
+        body { font-family: 'Noto Sans Thai', sans-serif; }
+        .radio-group label { cursor: pointer; transition: all 0.2s; }
+        /* เมื่อกดเลือกข้อคะแนน จะเปลี่ยนเป็นสีน้ำเงินและขยายขึ้นเล็กน้อย */
+        .radio-group input:checked + span { background: #2563eb; color: #fff; transform: scale(1.1); border-color: #2563eb; }
   </style>
  </head>
- <body class="min-h-screen w-full bg-orange-50/30 text-gray-800">
-  
-  <!-- ========================================== -->
-  <!-- 1. หน้าจอล็อกอิน (Login Screen) -->
-  <!-- ========================================== -->
-  <div id="login-screen" class="min-h-screen w-full flex items-center justify-center p-6 bg-orange-50/20">
-    <div class="text-center max-w-md w-full bg-white rounded-2xl p-8 shadow-sm border border-orange-100 fade-in">
-      <div class="mb-6">
-        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center mb-6 shadow-md shadow-orange-500/20">
-          <i data-lucide="users" class="w-10 h-10 text-white"></i>
-        </div>
-        <h1 class="text-2xl font-bold text-orange-600 mb-2">ระบบลงทะเบียนจัดกลุ่มสวัสดิการหลีด</h1>
-        <p class="text-gray-500 text-sm mb-6">กรุณาเข้าสู่ระบบด้วยอีเมลมหาวิทยาลัย @msu.ac.th เท่านั้น</p>
-        <!-- ปุ่มล็อกอิน Google -->
-        <div id="buttonDiv" class="mx-auto flex justify-center"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================== -->
-  <!-- 2. หน้าแอปหลัก (Main App) -->
-  <!-- ========================================== -->
-  <div id="main-app" class="hidden fade-in">
-    <header class="w-full border-b border-orange-100 bg-white shadow-sm sticky top-0 z-10">
-     <div class="max-w-3xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      
-      <!-- โลโก้ 3 ตัวเรียงกันตรงกลางส่วนหัว -->
-      <div class="flex items-center gap-3">
-        <div class="flex justify-center items-center gap-2">
-         <img src="https://scontent.fkkc3-1.fna.fbcdn.net/v/t39.30808-6/642768993_1941877609748834_2263063250765183521_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=109&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFgdVRxMzDQoMn_WZ3PKav5HKXoF5YiSVocpegXliJJWomRnl3-W1ZkXpnF-IHRvyL-fqoXXFSj7bIqslzyZ2kK&_nc_ohc=yYASt5K_HFAQ7kNvwFXCG-o&_nc_oc=AdprLExm5EamUmN9Abu-lp2L37pMB0K7f_Md2yIsMH6AzuRZj9kQFDVoAm0RyclRoD8&_nc_zt=23&_nc_ht=scontent.fkkc3-1.fna&_nc_gid=Va2Z8EV8DzJe5E5Wl_HQ-Q&_nc_ss=7b2a8&oh=00_AQA5Ohq7_olaID3PrfEa9Kz4Ab80agfEqJq8nhikgT7HHQ&oe=6A62B96B" alt="Logo 1" class="h-12 w-12 object-contain p-1 rounded-full border border-orange-200 shadow-sm bg-white">
-         <img src="https://scontent.fkkc3-1.fna.fbcdn.net/v/t39.30808-6/663053337_1971148600155068_3543915145222936824_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1449&ctp=s2048x1449&_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeH0Ylb-hwgqKTpvN3dV2BcaaZUZ0G2osN9plRnQbaiw339LeWYPMKzBDUJPM9YrxnTPMRu26kuL22h_IzA5vO7I&_nc_ohc=YYSBcff4D5YQ7kNvwGEujny&_nc_oc=AdrAguy5wuB84Udg7oYtHBsAW8M9UIocmVfBdStDM1wwNlkY45PkLMdKvHnkhznpgSY&_nc_zt=23&_nc_ht=scontent.fkkc3-1.fna&_nc_gid=9EFy8Tzw4h8Q-yIcZ7k6OQ&_nc_ss=7b2a8&oh=00_AQADromT4eATZV1RUpPXDchRK_EVUFnLvtSiG_qayrJfSQ&oe=6A629B98" alt="Logo 2" class="h-14 w-14 object-contain p-1 rounded-full border-2 border-orange-400 shadow-md bg-white">
-         <img src="https://scontent.fkkc3-1.fna.fbcdn.net/v/t39.30808-6/642355807_1941877579748837_136105529239050778_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGoNuB4kdc4TXH0TTSJ2BniBfekBKi2L8kF96QEqLYvyV1eX4MSCorpCd_C4Kc1KUmZoO3IjylYjRUPPKxesC1I&_nc_ohc=bl8IF0KScDwQ7kNvwGnqR8u&_nc_oc=AdqSfQbPA-3Ejlp-WvldZGbXXmAJl-HOTNtVeZNd_rf3t3gbIv1wm5ZKfk5eHPcDwPQ&_nc_zt=23&_nc_ht=scontent.fkkc3-1.fna&_nc_gid=a-NnU2kQk7Z7zrNkiJ7bvQ&_nc_ss=7b2a8&oh=00_AQB5-yXYheIR1a6wToYVlsQNQ507KV5E8aR9uHQ8DH4ihg&oe=6A62B8EB" alt="Logo 3" class="h-12 w-12 object-contain p-1 rounded-full border border-orange-200 shadow-sm bg-white">
-        </div>
-        <div class="text-left ml-2">
-          <h1 class="font-bold text-xl text-orange-600 leading-tight">ระบบลงทะเบียนจัดกลุ่ม</h1>
-          <p class="text-gray-500 text-xs">ระบบลงทะเบียนจัดกลุ่มสวัสดิการหลีด กลุ่มละ 3 คน</p>
-        </div>
-      </div>
-
-      <!-- ส่วนโปรไฟล์ผู้เข้าใช้งาน และปุ่ม Logout -->
-      <div class="flex items-center gap-3">
-        <div id="user-display" class="hidden flex items-center gap-2 bg-orange-50 px-3 py-1.5 rounded-full border border-orange-100">
-          <div id="user-avatar" class="w-7 h-7 rounded-full overflow-hidden border border-orange-200 bg-white"></div>
-          <span id="user-name-display" class="text-orange-700 text-xs font-semibold max-w-[120px] truncate"></span>
-        </div>
-        <button onclick="handleLogout()" class="text-gray-400 hover:text-red-500 p-2 rounded-xl hover:bg-red-50 transition" title="ออกจากระบบ">
-          <i data-lucide="log-out" class="w-4 h-4"></i>
-        </button>
-      </div>
-
+ <body class="min-h-screen bg-gray-50">
+  <main class="max-w-3xl mx-auto p-4 md:p-8">
+   
+   <div class="flex justify-center items-center gap-4 mb-6 flex-wrap">
+     <img src="https://scontent.fkkc4-1.fna.fbcdn.net/v/t39.30808-6/642768993_1941877609748834_2263063250765183521_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=109&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFgdVRxMzDQoMn_WZ3PKav5HKXoF5YiSVocpegXliJJWomRnl3-W1ZkXpnF-IHRvyL-fqoXXFSj7bIqslzyZ2kK&_nc_ohc=C73eG_Oe8JwQ7kNvwE2oKXF&_nc_oc=Adpeisr1XkCnOPvffOjbXhGnbYOttLwUNAHUDaP7V7RBjOTI8qqzGnsC-YjNmYF3Lc8oGNr1HG5SrJHw8MndxpxC&_nc_zt=23&_nc_ht=scontent.fkkc4-1.fna&_nc_gid=w1N2NQMVU-2s73RJVMrm8g&_nc_ss=7b2a8&oh=00_Af_z7AuCLHGcd2hw3lC3sziI_2YBE4zO5-tCmoK4xaGqww&oe=6A4385EB" alt="โลโก้ 1" class="w-20 h-20 md:w-24 md:h-24 rounded-full object-contain bg-white shadow-md p-2 border border-gray-100" loading="lazy"> 
+     <img src="https://scontent.fkkc4-1.fna.fbcdn.net/v/t39.30808-6/663053337_1971148600155068_3543915145222936824_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1449&ctp=s2048x1449&_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeH0Ylb-hwgqKTpvN3dV2BcaaZUZ0G2osN9plRnQbaiw339LeWYPMKzBDUJPM9YrxnTPMRu26kuL22h_IzA5vO7I&_nc_ohc=cFngQU_EUTYQ7kNvwEVmJP9&_nc_oc=AdoLhOqoMDKdxb2jJPrLIchwsBULXgabYTftBT_iGwEXvSG88RDmyqQFk523XFqCdGIvUKIKcVlOXjgYAb-kuVZS&_nc_zt=23&_nc_ht=scontent.fkkc4-1.fna&_nc_gid=C-03CP5NGe02jIlmMT_iQw&_nc_ss=7b2a8&oh=00_Af8B9fMZCvllZ2p8XUxMI_6A7Vk3Ce4iM1PEtEEyNaC0UA&oe=6A43A058" alt="โลโก้ 2" class="w-20 h-20 md:w-24 md:h-24 rounded-full object-contain bg-white shadow-md p-2 border border-gray-100" loading="lazy"> 
+     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzOJtAEQ4SjwJy8yXBRApeqINCfkyyM3Qzhw&s" alt="โลโก้ 3" class="w-20 h-20 md:w-24 md:h-24 rounded-full object-contain bg-white shadow-md p-2 border border-gray-100" loading="lazy">
+   </div>
+   
+   <h1 class="text-center font-bold text-2xl mb-6 text-blue-900">แบบวัดเจตคติต่อการเรียนคณิตศาสตร์</h1>
+   
+   <section class="bg-white rounded-xl shadow p-6 mb-6">
+    <h2 class="font-semibold mb-4 text-gray-800 border-b pb-2">ข้อมูลทั่วไปของนักเรียน</h2>
+    <div class="grid gap-4 md:grid-cols-2">
+     <div>
+      <label class="block mb-1 font-medium text-gray-700" for="school">ชื่อโรงเรียน</label> 
+      <input id="school" type="text" value="โรงเรียนอนุบาลมหาสารคาม" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-gray-800">
      </div>
-    </header>
+     <div>
+      <label class="block mb-1 font-medium text-gray-700" for="grade">ระดับชั้น</label> 
+      <input id="grade" type="text" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-gray-800" placeholder="เช่น ป.6/1">
+     </div>
+     <div>
+      <label class="block mb-1 font-medium text-gray-700" for="fname">ชื่อจริง</label> 
+      <input id="fname" type="text" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-gray-800">
+     </div>
+     <div>
+      <label class="block mb-1 font-medium text-gray-700" for="lname">นามสกุล</label> 
+      <input id="lname" type="text" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-gray-800">
+     </div>
+    </div>
+   </section>
 
-    <main class="max-w-3xl mx-auto px-4 py-6 space-y-6">
-     <!-- ฟอร์มลงทะเบียน -->
-     <section class="bg-white rounded-2xl p-6 shadow-sm border border-orange-100">
-      <h2 class="font-semibold text-lg text-orange-700 mb-4 flex items-center gap-2">
-       <i data-lucide="users" class="w-5 h-5"></i> ฟอร์มจับกลุ่มสมาชิก
-      </h2>
-      <div class="space-y-4" id="member-slots">
-       
-       <!-- สมาชิกคนที่ 1 -->
-       <div class="member-slot bg-orange-50/40 p-3 rounded-xl border border-orange-100/70" data-index="1">
-        <label class="block text-sm font-medium text-gray-600 mb-1.5">สมาชิกคนที่ 1 <span class="text-red-500">*</span></label>
-        <div class="flex gap-3 items-center">
-         <input type="text" maxlength="3" pattern="\d{3}" placeholder="เช่น 001" class="w-32 px-3 py-2 border border-gray-300 rounded-lg text-center text-lg font-semibold tracking-widest focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none shadow-sm bg-white" data-member="1"> 
-         <span class="member-name text-gray-400 font-medium flex-1 text-base transition-colors duration-200" data-name="1">พิมพ์รหัส 3 ตัวท้ายเพื่อค้นหาชื่อ...</span>
-        </div>
-       </div>
+   <section class="bg-blue-50 border-l-4 border-blue-500 rounded-r-xl p-5 mb-6">
+    <p class="leading-relaxed text-gray-700">
+     <strong>คำชี้แจง:</strong> ให้นักเรียนอ่านข้อความอย่างละเอียด แล้วเลือกสัญลักษณ์ตัวเลขที่ตรงกับระดับความรู้สึกหรือความคิดเห็นของนักเรียนมากที่สุดตามความเป็นจริง
+    </p>
+   </section>
 
-       <!-- สมาชิกคนที่ 2 -->
-       <div class="member-slot bg-orange-50/40 p-3 rounded-xl border border-orange-100/70" data-index="2">
-        <label class="block text-sm font-medium text-gray-600 mb-1.5">สมาชิกคนที่ 2 <span class="text-red-500">*</span></label>
-        <div class="flex gap-3 items-center">
-         <input type="text" maxlength="3" pattern="\d{3}" placeholder="เช่น 002" class="w-32 px-3 py-2 border border-gray-300 rounded-lg text-center text-lg font-semibold tracking-widest focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none shadow-sm bg-white" data-member="2"> 
-         <span class="member-name text-gray-400 font-medium flex-1 text-base transition-colors duration-200" data-name="2">พิมพ์รหัส 3 ตัวท้ายเพื่อค้นหาชื่อ...</span>
-        </div>
-       </div>
+   <section class="bg-white rounded-xl shadow p-5 mb-6">
+    <h3 class="font-semibold mb-3 text-gray-800">เกณฑ์การประเมินค่า (ระดับคะแนน)</h3>
+    <div class="flex flex-wrap gap-2 text-xs md:text-sm text-gray-600">
+     <span class="bg-blue-100 px-3 py-1 rounded-full">5 = เห็นด้วยอย่างยิ่ง</span> 
+     <span class="bg-blue-50 px-3 py-1 rounded-full">4 = เห็นด้วย</span> 
+     <span class="bg-gray-100 px-3 py-1 rounded-full">3 = ไม่แน่ใจ / ปานกลาง</span> 
+     <span class="bg-orange-50 px-3 py-1 rounded-full">2 = ไม่เห็นด้วย</span> 
+     <span class="bg-red-50 px-3 py-1 rounded-full">1 = ไม่เห็นด้วยอย่างยิ่ง</span>
+    </div>
+   </section>
 
-       <!-- สมาชิกคนที่ 3 -->
-       <div class="member-slot bg-orange-50/40 p-3 rounded-xl border border-orange-100/70" data-index="3">
-        <label class="block text-sm font-medium text-gray-500 mb-1.5">สมาชิกคนที่ 3 </label>
-        <div class="flex gap-3 items-center">
-         <input type="text" maxlength="3" pattern="\d{3}" placeholder="เช่น 004" class="w-32 px-3 py-2 border border-gray-300 rounded-lg text-center text-lg font-semibold tracking-widest focus:ring-2 focus:ring-orange-300 focus:border-orange-300 outline-none shadow-sm bg-white" data-member="3"> 
-         <span class="member-name text-gray-400 font-medium flex-1 text-base transition-colors duration-200" data-name="3">พิมพ์รหัส 3 ตัวท้ายเพื่อค้นหาชื่อ...</span>
-        </div>
-       </div>
+   <section class="bg-white rounded-xl shadow p-6 mb-6">
+    <h2 class="font-bold text-lg mb-1 text-blue-700">ตอนที่ 1: คุณค่าและความสำคัญของวิชาคณิตศาสตร์</h2>
+    <p class="text-sm text-gray-500 mb-4">ประเมินมุมมองที่มีต่อประโยชน์ของวิชาคณิตศาสตร์ในชีวิตประจำวันและการศึกษาต่อ</p>
+    <div id="section1-questions" class="space-y-4"></div>
+   </section>
 
-      </div>
-      <button type="button" id="submit-btn" class="mt-6 w-full py-3 bg-orange-500 text-white rounded-xl font-bold text-lg shadow-md hover:bg-orange-600 active:scale-[0.99] transition disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2">
-       <i data-lucide="user-plus" class="w-5 h-5"></i> ยืนยันการลงทะเบียนกลุ่ม
-      </button>
-     </section>
+   <section class="bg-white rounded-xl shadow p-6 mb-6">
+    <h2 class="font-bold text-lg mb-1 text-blue-700">ตอนที่ 2: ความสนใจและความรู้สึกต่อการเรียน</h2>
+    <p class="text-sm text-gray-500 mb-4">ประเมินความสุข ความสนุก หรือความวิตกกังวลในเวลาที่เรียน</p>
+    <div id="section2-questions" class="space-y-4"></div>
+   </section>
 
-     <!-- รายชื่อกลุ่มที่ลงทะเบียนแล้ว -->
-     <section>
-      <h2 class="font-semibold text-lg text-gray-700 mb-3 flex items-center gap-2">
-       <i data-lucide="clipboard-list" class="w-5 h-5"></i> รายชื่อกลุ่มที่ลงทะเบียนสำเร็จแล้ว (<span id="group-count">0</span> กลุ่ม)
-      </h2>
-      <div id="loading-state" class="text-center py-8 text-gray-400 bg-white rounded-2xl border border-gray-100 shadow-sm">
-        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-500 mx-auto mb-2"></div>
-        กำลังโหลดข้อมูลจากฐานข้อมูล...
-      </div>
-      <div id="groups-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      <p id="empty-msg" class="hidden text-center py-12 text-gray-400 bg-white rounded-2xl border border-dashed border-gray-200">ยังไม่มีการลงทะเบียนกลุ่มในระบบ</p>
-     </section>
-    </main>
-  </div>
+   <section class="bg-white rounded-xl shadow p-6 mb-6">
+    <h2 class="font-bold text-lg mb-1 text-blue-700">ตอนที่ 3: พฤติกรรมและความมุ่งมั่นในการเรียน</h2>
+    <p class="text-sm text-gray-500 mb-4">ประเมินความตั้งใจ ความพยายามในการแก้โจทย์ปัญหาและการค้นคว้าเพิ่มเติม</p>
+    <div id="section3-questions" class="space-y-4"></div>
+   </section>
 
-  <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+   <div class="text-center mb-8">
+    <button id="submit-btn" class="bg-blue-600 text-white px-8 py-3 rounded-xl font-semibold text-lg shadow-lg hover:bg-blue-700 transition">
+     ส่งแบบสอบถาม
+    </button>
+    <div id="error-msg" class="text-red-600 mt-3 hidden font-medium"></div>
+    <div id="success-msg" class="mt-4 hidden bg-green-50 border border-green-300 rounded-xl p-4">
+     <p class="font-semibold text-green-700">บันทึกข้อมูลสำเร็จ! ขอบคุณสำหรับความร่วมมือครับ/ค่ะ</p>
+    </div>
+    <div id="loading-msg" class="mt-3 hidden text-blue-600 font-medium animate-pulse">
+     กำลังบันทึกข้อมูลลงระบบ โปรดรอสักครู่...
+    </div>
+   </div>
+  </main>
 
   <script>
-    // ==========================================
-    // กำหนดค่าคอนฟิกหลักระบบล็อกอินองค์กร
-    // ==========================================
-    const CLIENT_ID = "257299402825-el5mheppr6fnd09mebi7vmgulilqg9ru.apps.googleusercontent.com";
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyy2qeuy9Pw94H4bZIcKGO1icEi7pOE819u7vAXhZFF2ONQcdPizmymm62sh-BI_OI/exec";
-    
-    const PREFIX = "68010511";
-    const ORG_DOMAIN = "msu.ac.th"; 
-    
-    const ROSTER = {
-        "001":"นางสาวจิรัชญา หล่าโคตร์","002":"นางสาวจิรัชยา แสนวงษ์","004":"นางสาวณัฐธิดา บุญทวี","005":"นางสาวบุณยานุช สุขศรี","006":"นายปิยะวัฒน์ จงวัตร","007":"นางสาวพิชญา จันทา","008":"นายพีรพล ปานนพภา","009":"นายวรัท ยางกลาง","010":"นางสาวศุภิสรา จิตรเสงี่ยม","012":"นายปุญญพัตน์ เอี่ยมวอน","013":"นางสาวกชวรรณ เกลอสูงเนิน","014":"นายกนก รัตนา","015":"นางสาวกมลชนก เรืองธรรม","016":"นายกรกฤต พุฒลา","017":"นางสาวกฤษณา ไชยคุณ","018":"นางสาวกิ่งกาญจน์ จุลหงษ์","019":"นายกิตติธัช นิลไชย","020":"นายกิตติศักดิ์ โต๊ะจรัญ","021":"นายกิตติศักดิ์ สมปอง","022":"นางสาวจันทภา ทบพักตร์","023":"นายจิตติพัฒน์ เจริญสุข","025":"นางสาวจิรนันท์ สังข์วงศ์","026":"นางสาวฉัตรรพี วรรณพราหมณ์","027":"นางสาวชลดา ไหมน้ำคำ","028":"นางสาวชลธิชา เจริญขันธ์","029":"นางสาวชาลิสา สิงห์นา","030":"นางสาวฐิติวรดา อารมณ์เพียร","031":"นายณภัทร ชาแสน","032":"นายณัฐชัย มีชัย","033":"นายณัฐพล บุญเอก","034":"นางสาวทักษอร อินาลา","035":"นายธนดล สายสุด","037":"นายธีรภัทร แสนโทโพ","038":"นายธีรศักดิ์ ภารดิลก","039":"นายนนทภัทร สุทธิสน","040":"นางสาวนรินธร ใบพิมูล","041":"นางสาวนฤมล ต้นแก้ว","042":"นายนิธิ บุญพิมพ์","043":"นางสาวปภาวรินท์ งามสนิท","044":"นางสาวประภัสสร วันทองทักษ์","045":"นางสาวปุณณดา มงคลพิศ","046":"นางสาวพรนภัส พรมไชยา","047":"นางสาวพรรณวริสา ตรีสอน","048":"นายพรรษิษฐ์ กีรตินันท์กูล","049":"นางสาวพอเพียง บุญมั่ง","050":"นายพันธวัช อนุอัน","051":"นายพิชญปกรณ์ สุขแสวง","052":"นายพิเชฐ จำปาโท","053":"นายพิทวัส สาระรัตน์","054":"นางสาวพิมพ์ใจ ฉลาด","055":"นางสาวพิมพ์ชนก ทาแพงน้อย","056":"นางสาวพิมพ์ชนก ไขขุนทด","057":"นายพีรวัส ศรีชาหลวง","058":"นายภูเบศว์ แพงพุด","060":"นายยุทธชัย มาตขาว","061":"นายรัชพล ขวัญโพน","062":"นางสาววชิรญาณ์ พรหมโคตร","063":"นายศุภโชค บุญประเสริฐ","064":"นายสรณ์ศิริ ราชภักดิ์","065":"นางสาวสลิลทิพย์ ปัดสี","066":"นางสาวสุชานันท์ วิชามุข","067":"นางสาวสุพิชญา วิเชียรรมย์","069":"นางสาวอภิสุตา บุศดี","070":"นายอริย์ธัช อุฒาพยับ","071":"นายกนกพล คูณหาร","072":"นางสาวกัญญารัตน์ ภวภูตานนท์ฯ","073":"นางสาวกุลชา เศรษฐมาตย์","074":"นางสาวขวัญข้าว อุ่นพิกุล","075":"นางสาวจรรยพร ตันตีบ","076":"นางสาวจิดาภา อาศัยนา","078":"นายณัฐพล เกลี้ยงพร้อม","079":"นายธนภัทร อาษาธง","081":"นางสาวธิยากรณ์ ศรีคำ","082":"นายธีรธรรม บุญอำนวย","083":"นายนัทธพงศ์ งามเมืองปัก","084":"นายปิยวัฒน์ ภูพันนา","085":"นายพศุตม์ สัมพันธ์","086":"นางสาวพิรยากร ทิพมาตย์","087":"นายภควินทร์ ศิรินามมนตรี","088":"นายภูสิต สายจันทร์","089":"นางสาวมิ่งขวัญ ใจกล้า","090":"นางสาววิลาวัลย์ มาลาศรี","091":"นางสาวศิริยาภรณ์ นูพิมพ์","092":"นางสาวศุจีภรณ์ ซ่อนจันทร์","093":"นายสุรเดช แช่มมาลี"
-    };
+        // *** ⚠️ นำ URL ของ Google Apps Script ที่ได้จากการเพิ่มใน Google Sheets มาวางตรงนี้ ⚠️ ***
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxDgsGJ9s2j_i0ckkiCBWGJRdFRpAOx-FBeBxuFwWfbnVafxkYZCxIJhtBNl7fROvY/exec';
 
-    let allGroups = [];
-    let currentUser = null;
+        // รายการข้อคำถามทั้งหมด 15 ข้อ
+        const questions = [
+            "1. คณิตศาสตร์เป็นวิชาที่มีประโยชน์และจำเป็นต่อการนำไปใช้ในชีวิตประจำวัน",
+            "2. เนื้อหาคณิตศาสตร์ที่เรียนสามารถนำไปประยุกต์ใช้ในการประกอบอาชีพในอนาคตได้",
+            "3. ความรู้ทางคณิตศาสตร์ช่วยฝึกให้เป็นคนคิดอย่างมีเหตุผลและเป็นระบบมากขึ้น",
+            "4. นักเรียนรู้สึกภาคภูมิใจเมื่อสามารถแก้โจทย์คณิตศาสตร์ที่ยากได้สำเร็จ",
+            "5. คณิตศาสตร์มีความสำคัญต่อการศึกษาต่อในระดับที่สูงขึ้น",
+            "6. นักเรียนรู้สึกสนุกและท้าทายทุกครั้งที่ได้เรียนคณิตศาสตร์",
+            "7. นักเรียนรู้สึกตื่นเต้นและอยากเรียนรู้เรื่องใหม่ๆ ในวิชาคณิตศาสตร์",
+            "8. นักเรียนรู้สึกเครียดหรือวิตกกังวลเมื่อต้องเข้าเรียนวิชาคณิตศาสตร์ (ข้อความทางลบ)",
+            "9. หากเลือกได้ นักเรียนอยากให้มีคาบเรียนวิชาคณิตศาสตร์น้อยลง (ข้อความทางลบ)",
+            "10. นักเรียนรู้สึกเบื่อหน่ายเวลาที่ต้องนั่งคิดคำนวณตัวเลขนานๆ (ข้อความทางลบ)",
+            "11. นักเรียนชอบทำโจทย์หรือการบ้านคณิตศาสตร์ด้วยตนเองจนเสร็จ",
+            "12. เมื่อพบโจทย์คณิตศาสตร์ที่ยาก นักเรียนจะพยายามคิดหาวิธีแก้ปัญหาด้วยตนเองก่อนขอความช่วยเหลือ",
+            "13. นักเรียนชอบศึกษาและทำความเข้าใจเนื้อหาคณิตศาสตร์ล่วงหน้าก่อนที่ครูจะสอน",
+            "14. นักเรียนตั้งใจฟังและมีส่วนร่วมในการตอบคำถามในห้องเรียนคณิตศาสตร์เสมอ",
+            "15. นักเรียนชอบค้นคว้าหาความรู้เพิ่มเติมเกี่ยวกับคณิตศาสตร์นอกเหนือจากที่เรียนในห้องเรียน"
+        ];
 
-    // ระบบล็อกอิน Google GSI Client
-    window.onload = function () {
-      google.accounts.id.initialize({
-        client_id: CLIENT_ID,
-        callback: handleCredentialResponse,
-        hosted_domain: ORG_DOMAIN
-      });
-      
-      google.accounts.id.renderButton(
-        document.getElementById("buttonDiv"),
-        { theme: "outline", size: "large", shape: "pill", width: "260" }
-      );
-      lucide.createIcons();
-    };
+        // ฟังก์ชันสร้างและแสดงผลปุ่มเลือกคะแนน 5 4 3 2 1 ทางหน้าเว็บ
+        function renderQuestions(containerId, items) {
+            const container = document.getElementById(containerId);
+            items.forEach((text, i) => {
+                let idx;
+                if(containerId === 'section1-questions') idx = i + 1;
+                else if(containerId === 'section2-questions') idx = i + 6;
+                else idx = i + 11;
 
-    function parseJwt(token) {
-      const base64Url = token.split('.')[1];
-      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-      return JSON.parse(decodeURIComponent(window.atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')));
-    }
-
-    async function handleCredentialResponse(response) {
-      const data = parseJwt(response.credential);
-      
-      if (data.hd !== ORG_DOMAIN && !data.email.endsWith(`@${ORG_DOMAIN}`)) {
-        showToast(`สิทธิ์จำกัดเฉพาะภายใน @${ORG_DOMAIN} เท่านั้น`, true);
-        return;
-      }
-
-      currentUser = { name: data.name, email: data.email, picture: data.picture };
-      
-      document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('main-app').classList.remove('hidden');
-      
-      document.getElementById('user-name-display').textContent = currentUser.name;
-      document.getElementById('user-avatar').innerHTML = `<img src="${currentUser.picture}" class="w-full h-full object-cover">`;
-      document.getElementById('user-display').classList.remove('hidden');
-
-      showToast('เข้าสู่ระบบสำเร็จ กำลังโหลดข้อมูลกลุ่ม...', false);
-      lucide.createIcons();
-      await fetchGroups();
-    }
-
-    function handleLogout() {
-      currentUser = null;
-      google.accounts.id.disableAutoSelect();
-      document.getElementById('main-app').classList.add('hidden');
-      document.getElementById('login-screen').classList.remove('hidden');
-      lucide.createIcons();
-    }
-
-    // ตรวจจับการพิมพ์และดึงชื่ออัตโนมัติ
-    document.querySelectorAll('input[data-member]').forEach(input => {
-        input.addEventListener('input', e => {
-            const v = e.target.value.replace(/\D/g,'');
-            e.target.value = v;
-            const idx = e.target.dataset.member;
-            const nameEl = document.querySelector(`[data-name="${idx}"]`);
-            
-            if(v.length === 3) {
-                const name = ROSTER[v];
-                if(name) {
-                    nameEl.textContent = name;
-                    nameEl.className = 'member-name text-gray-800 font-semibold flex-1 text-base';
-                } else {
-                    nameEl.textContent = '❌ ไม่พบรหัสนิสิตนี้ในระบบ';
-                    nameEl.className = 'member-name text-red-500 font-medium flex-1 text-sm';
-                }
-            } else {
-                nameEl.textContent = 'พิมพ์รหัส 3 ตัวท้ายเพื่อค้นหาชื่อ...';
-                nameEl.className = 'member-name text-gray-400 font-medium flex-1 text-base';
-            }
-        });
-    });
-
-    function showToast(msg, isError) {
-        const c = document.getElementById('toast-container');
-        const t = document.createElement('div');
-        t.className = `toast px-4 py-3 rounded-xl shadow-md text-sm font-semibold text-white flex items-center gap-2 ${isError ? 'bg-red-500' : 'bg-orange-500'}`;
-        t.innerHTML = `<i data-lucide="${isError ? 'alert-circle' : 'check-circle'}" class="w-4 h-4"></i> ${msg}`;
-        c.appendChild(t);
-        lucide.createIcons();
-        setTimeout(() => t.remove(), 3000);
-    }
-
-    function getMembers() {
-        const members = [];
-        let filledCount = 0;
-        
-        for(let i=1; i<=3; i++) {
-            const val = document.querySelector(`input[data-member="${i}"]`).value.trim();
-            if (val !== "") {
-                filledCount++;
-                if(val.length !== 3 || !ROSTER[val]) return null;
-                members.push({ id: PREFIX + val, name: ROSTER[val], suffix: val });
-            }
-        }
-        
-        if (filledCount < 2) return 'not_enough';
-        
-        const ids = members.map(m=>m.id);
-        if(new Set(ids).size !== ids.length) return 'dup_self';
-        return members;
-    }
-
-    async function fetchGroups() {
-        try {
-            document.getElementById('loading-state').classList.remove('hidden');
-            const response = await fetch(GOOGLE_SCRIPT_URL);
-            const resData = await response.json();
-            if(resData.isOk) {
-                allGroups = resData.data;
-                renderGroups(allGroups);
-            }
-        } catch (error) {
-            console.error("Fetch error:", error);
-            showToast('ดึงข้อมูลจากฐานข้อมูลล้มเหลว', true);
-        } finally {
-            document.getElementById('loading-state').classList.add('hidden');
-        }
-    }
-
-    // ยืนยันข้อมูลลงทะเบียนและส่ง POST
-    const submitBtn = document.getElementById('submit-btn');
-    submitBtn.addEventListener('click', async () => {
-        if(!currentUser) { showToast('เซสชันหมดอายุ กรุณาล็อกอินใหม่', true); return; }
-        
-        const members = getMembers();
-        if(members === 'not_enough') { showToast('กรุณากรอกข้อมูลนิสิตอย่างน้อย 2 คน', true); return; }
-        if(members === null) { showToast('กรุณากรอกรหัสให้ถูกต้องครบทุกคน', true); return; }
-        if(members === 'dup_self') { showToast('กรุณาตรวจสอบ รหัสนิสิตในกลุ่มซ้ำกันเอง', true); return; }
-
-        const takenIds = new Set();
-        allGroups.forEach(g => {
-            [g.member1_id, g.member2_id, g.member3_id].filter(Boolean).forEach(id => takenIds.add(String(id)));
-        });
-        
-        const alreadyTaken = members.find(m => takenIds.has(m.id));
-        if(alreadyTaken) { showToast(`❌ ${alreadyTaken.name} มีกลุ่มแล้ว`, true); return; }
-
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = `<div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div> กำลังบันทึกลงฐานข้อมูล...`;
-        
-        // ส่งข้อมูลไปยัง Apps Script (ให้ Apps Script รันเลขกลุ่มให้อัตโนมัติ)
-        const record = {
-            member1_id: members[0].id, member1_name: members[0].name,
-            member2_id: members[1].id, member2_name: members[1].name,
-            member3_id: members[2]?.id || '', member3_name: members[2]?.name || '',
-            created_at: new Date().toLocaleString('th-TH'),
-            created_by_name: currentUser.name,
-            created_by_email: currentUser.email
-        };
-
-        try {
-            const response = await fetch(GOOGLE_SCRIPT_URL, {
-                method: 'POST',
-                body: JSON.stringify(record)
+                const div = document.createElement('div');
+                div.className = 'border-b pb-4';
+                div.innerHTML = `
+                    <p class="mb-2 text-sm md:text-base text-gray-800 font-medium">${text}</p>
+                    <div class="radio-group flex gap-3 flex-wrap">
+                        ${[5,4,3,2,1].map(v => `
+                            <label class="flex flex-col items-center">
+                                <input type="radio" name="q${idx}" value="${v}" class="sr-only">
+                                <span class="w-10 h-10 flex items-center justify-center rounded-full border-2 border-gray-300 font-semibold text-sm text-gray-600 transition hover:border-blue-500 hover:text-blue-500 bg-white">${v}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(div);
             });
-            const result = await response.json();
+        }
+
+        // เรียกใช้งานฟังก์ชันเพื่อแยกคำถามลงแต่ละตอน
+        renderQuestions('section1-questions', questions.slice(0, 5));
+        renderQuestions('section2-questions', questions.slice(5, 10));
+        renderQuestions('section3-questions', questions.slice(10, 15));
+
+        // ระบบเมื่อกดปุ่ม "ส่งแบบสอบถาม"
+        document.getElementById('submit-btn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            const errorEl = document.getElementById('error-msg');
+            const successEl = document.getElementById('success-msg');
+            const loadingEl = document.getElementById('loading-msg');
+            const submitBtn = document.getElementById('submit-btn');
             
-            if(result.isOk) {
-                showToast(`🎉 กลุ่มที่ ${result.group_number} ลงทะเบียนสำเร็จ!`, false);
-                document.querySelectorAll('input[data-member]').forEach(i => i.value = '');
-                document.querySelectorAll('.member-name').forEach(s => {
-                    s.textContent = 'พิมพ์รหัส 3 ตัวท้ายเพื่อค้นหาชื่อ...';
-                    s.className = 'member-name text-gray-400 font-medium flex-1 text-base';
-                });
-                await fetchGroups();
-            } else {
-                showToast(result.error || 'เกิดข้อผิดพลาดจากเซิร์ฟเวอร์ กรุณาลองใหม่', true);
+            errorEl.classList.add('hidden');
+            successEl.classList.add('hidden');
+
+            // ดึงค่าข้อมูลส่วนตัว
+            const school = document.getElementById('school').value.trim();
+            const fname = document.getElementById('fname').value.trim();
+            const lname = document.getElementById('lname').value.trim();
+            const grade = document.getElementById('grade').value.trim();
+
+            // ตรวจสอบข้อมูลส่วนตัวว่ากรอกครบถ้วนไหม
+            if (!school || !fname || !lname || !grade) {
+                errorEl.textContent = 'กรุณากรอกข้อมูลส่วนตัวให้ครบถ้วน';
+                errorEl.classList.remove('hidden');
+                return;
             }
-        } catch (error) {
-            showToast('การส่งข้อมูลล้มเหลว กรุณาตรวจสอบอินเทอร์เน็ต', true);
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = `<i data-lucide="user-plus" class="w-5 h-5"></i> ยืนยันการลงทะเบียนกลุ่ม`;
-            lucide.createIcons();
-        }
-    });
 
-    function renderGroups(data) {
-        const list = document.getElementById('groups-list');
-        const emptyMsg = document.getElementById('empty-msg');
-        document.getElementById('group-count').textContent = data.length;
-        
-        list.innerHTML = '';
-        
-        if(data.length === 0) {
-            emptyMsg.classList.remove('hidden');
-            return;
-        }
-        emptyMsg.classList.add('hidden');
+            // รวบรวมคะแนนและตรวจสอบว่าตอบครบทุกข้อหรือไม่
+            const answers = {};
+            for (let i = 1; i <= 15; i++) {
+                const sel = document.querySelector(`input[name="q${i}"]:checked`);
+                if (!sel) {
+                    errorEl.textContent = `กรุณาตอบข้อความประเมินข้อที่ ${i} ให้เรียบร้อย`;
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+                answers[`q${i}`] = parseInt(sel.value);
+            }
 
-        data.forEach(g => {
-            const card = document.createElement('div');
-            card.className = "bg-white rounded-xl p-4 border border-orange-100 shadow-sm hover:shadow-md transition";
-            
-            const membersHtml = [
-                { id: g.member1_id, name: g.member1_name },
-                { id: g.member2_id, name: g.member2_name },
-                { id: g.member3_id, name: g.member3_name }
-            ]
-            .filter(m => m.id)
-            .map(m => `
-                <li class="flex items-center gap-2 text-gray-600 bg-orange-50/20 px-2 py-1.5 rounded-lg border border-orange-50">
-                    <span class="text-xs bg-orange-500 text-white font-bold px-1.5 py-0.5 rounded">${String(m.id).slice(-3)}</span>
-                    <span class="text-sm font-medium">${m.name}</span>
-                </li>
-            `).join('');
+            // แสดงสถานะกำลังบันทึกข้อมูล
+            loadingEl.classList.remove('hidden');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50');
 
-            const creatorHtml = g.created_by_name 
-              ? `<div class="mt-2 pt-2 border-t border-dashed border-gray-100 text-[10px] text-gray-400 flex items-center gap-1 justify-end">
-                   <i data-lucide="user" class="w-3 h-3"></i> บันทึกโดย: ${g.created_by_name}
-                 </div>`
-              : '';
+            // เตรียมชุดข้อมูลเพื่อส่งออก
+            const payload = {
+                timestamp: new Date().toLocaleString('th-TH'),
+                school: school,
+                grade: grade,
+                firstname: fname,
+                lastname: lname,
+                ...answers
+            };
 
-            card.innerHTML = `
-                <div class="flex justify-between items-center border-b border-orange-50 pb-2 mb-3">
-                    <span class="bg-orange-100 text-orange-700 text-xs font-bold px-2.5 py-1 rounded-full">กลุ่มที่ ${g.group_number}</span>
-                    <span class="text-[10px] text-gray-400 flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> ${g.created_at.split(' ')[0] || ''}</span>
-                </div>
-                <ul class="space-y-1.5">${membersHtml}</ul>
-                ${creatorHtml}
-            `;
-            list.appendChild(card);
+            try {
+                // ส่งข้อมูลไปยัง Google Apps Script ด้วยรูปแบบ URL-encoded (ป้องกันปัญหา CORS ข้ามเว็บ)
+                const searchParams = new URLSearchParams(payload);
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: searchParams.toString()
+                });
+
+                // แสดงสถานะเมื่อส่งข้อมูลเรียบร้อยแล้ว
+                loadingEl.classList.add('hidden');
+                successEl.classList.remove('hidden');
+                
+                // ล้างค่าฟอร์ม (ยกเว้นโรงเรียน) เพื่อให้คนต่อไปสามารถประเมินต่อได้เลย
+                document.getElementById('fname').value = '';
+                document.getElementById('lname').value = '';
+                document.getElementById('grade').value = '';
+                document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch (error) {
+                loadingEl.classList.add('hidden');
+                errorEl.textContent = 'เกิดข้อผิดพลาดในการเชื่อมต่อระบบระบบเครือข่าย กรุณาลองใหม่อีกครั้ง';
+                errorEl.classList.remove('hidden');
+            } finally {
+                // คืนสถานะปุ่มส่งข้อมูล
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50');
+            }
         });
-        lucide.createIcons();
-    }
   </script>
  </body>
 </html>
